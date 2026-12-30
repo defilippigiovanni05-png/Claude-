@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+<!-- Esempio: entra camminando (3 cicli da 0.9 s), si ferma, saluta. Durata: 6 s.
+     Il bacino è l'origine (0,0); i piedi sono a y=170. Il personaggio guarda a destra. -->
+<style>
+.omino{fill:none;stroke:#1B1B1B;stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
+/* 288 px per ciclo: con questa falcata i piedi non slittano */
+.percorso{animation:percorso 2.7s linear both}
+@keyframes percorso{from{transform:translate(196px,630px)}to{transform:translate(1060px,630px)}}
+.corpo{animation:molleggio .45s 6 backwards,assesta .4s 2.7s ease-out forwards}
+@keyframes molleggio{0%{transform:translateY(16px);animation-timing-function:ease-out}50%{transform:translateY(0);animation-timing-function:ease-in}100%{transform:translateY(16px)}}
+@keyframes assesta{from{transform:translateY(16px)}to{transform:translateY(1px)}}
+
+.anca-a{animation:passo .9s linear 3 backwards,anca-a-ferma .4s 2.7s ease-out forwards}
+.anca-b{animation:passo .9s linear -.45s 3.5 backwards,anca-b-ferma .4s 2.7s ease-out forwards}
+@keyframes passo{0%,100%{transform:rotate(-25deg)}50%{transform:rotate(25deg)}}
+@keyframes anca-a-ferma{from{transform:rotate(-25deg)}to{transform:rotate(-7deg)}}
+@keyframes anca-b-ferma{from{transform:rotate(25deg)}to{transform:rotate(7deg)}}
+.ginocchio-a{animation:ginocchio .9s ease-in-out 3 backwards}
+.ginocchio-b{animation:ginocchio .9s ease-in-out -.45s 3.5 backwards}
+@keyframes ginocchio{0%,50%,100%{transform:rotate(0deg)}72%{transform:rotate(55deg)}}
+
+/* Ogni braccio va in opposizione alla gamba dello stesso lato */
+.spalla-a{animation:braccio .9s ease-in-out -.45s 3.5 backwards,spalla-a-ferma .4s 2.7s ease-out forwards}
+.spalla-b{animation:braccio .9s ease-in-out 3 backwards,alza .8s 2.7s ease-in-out forwards}
+@keyframes braccio{0%,100%{transform:rotate(-28deg)}50%{transform:rotate(28deg)}}
+@keyframes spalla-a-ferma{from{transform:rotate(28deg)}to{transform:rotate(14deg)}}
+@keyframes alza{from{transform:rotate(-28deg)}to{transform:rotate(-115deg)}}
+.gomito-a{transform:rotate(-20deg)}
+.gomito-b{transform:rotate(-20deg);animation:saluta .5s 3.5s ease-in-out 3}
+@keyframes saluta{0%,100%{transform:rotate(-20deg)}30%{transform:rotate(-55deg)}75%{transform:rotate(0deg)}}
+</style>
+<rect width="1920" height="1080" fill="#FFFFFF"/>
+<path d="M160 806H1760" stroke="#1B1B1B" stroke-width="6" stroke-linecap="round"/>
+<g class="percorso"><g class="corpo omino">
+  <!-- braccio e gamba lontani -->
+  <g transform="translate(0 -130)"><g class="spalla-a"><path d="M0 0V65"/>
+    <g transform="translate(0 65)"><g class="gomito-a"><path d="M0 0V60"/></g></g></g></g>
+  <g class="anca-a"><path d="M0 0V85"/>
+    <g transform="translate(0 85)"><g class="ginocchio-a"><path d="M0 0V85"/></g></g></g>
+  <!-- busto e testa -->
+  <path d="M0 0V-150"/><circle cy="-195" r="45" fill="#FFFFFF"/>
+  <!-- gamba e braccio vicini -->
+  <g class="anca-b"><path d="M0 0V85"/>
+    <g transform="translate(0 85)"><g class="ginocchio-b"><path d="M0 0V85"/></g></g></g>
+  <g transform="translate(0 -130)"><g class="spalla-b"><path d="M0 0V65"/>
+    <g transform="translate(0 65)"><g class="gomito-b"><path d="M0 0V60"/></g></g></g></g>
+</g></g>
+</svg>
